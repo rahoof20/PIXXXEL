@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    /* Google Brand Colors */
+    --color-google-blue: #4285F4;
+    --color-google-red: #EA4335;
+    --color-google-yellow: #FBBC05;
+    --color-google-green: #34A853;
+    --color-surface: #F8F9FA;
+
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    /* Subtle mesh gradient background for God Mode */
+    background-image:
+        radial-gradient(at 0% 0%, rgba(66, 133, 244, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(234, 67, 53, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(52, 168, 83, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+@layer utilities {
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, #4285F4 0%, #EA4335 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Animations */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
